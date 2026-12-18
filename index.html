@@ -6,334 +6,510 @@
 <meta name="theme-color" content="#38251d">
 <meta name="description" content="IPADAM — igreja, louvores, Bíblia online e serviços da comunidade.">
 <title>IPADAM — Igreja e Comunidade</title>
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="IPADAM">
 <style>
-:root{--bg:#261a15;--surface:#35251e;--surface2:#422f25;--brown:#764b32;--gold:#d8b779;--cream:#fff4df;--muted:#d0bca8;--line:#765c4a66}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 75% -10%,#6b43282e,transparent 42%),var(--bg);color:var(--cream);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:inherit}
-.wrap{width:min(100% - 28px,1080px);margin:auto}
-.header{padding:18px 0;border-bottom:1px solid var(--line);background:#261a15dd}
-.brand{display:flex;align-items:center;gap:12px}
-.mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;border:1px solid var(--gold);color:var(--gold);background:linear-gradient(145deg,#70462f,#3b281f);box-shadow:0 6px 20px #0003}
-.mark svg{width:30px}
-.brand b{font-size:18px;letter-spacing:.13em}
-.brand small{display:block;font-size:11px;color:var(--muted)}
-.hero{padding:27px 0 18px}
-.hero-card{border:1px solid #d8b77945;border-radius:24px;padding:26px;background:radial-gradient(ellipse at 94% 5%,#d8b77926,transparent 35%),linear-gradient(135deg,#543826,#302019 76%);position:relative;overflow:hidden;animation:rise .7s ease both}
-.hero-card:after{content:"✝";position:absolute;right:6%;bottom:-53px;color:#fff3df0b;font-size:190px;line-height:1}
-.eyebrow{color:var(--gold);font-weight:750;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-.hero h1{font-size:clamp(32px,7vw,54px);line-height:1.08;letter-spacing:-.04em;margin:10px 0;max-width:690px}
-.hero p{color:#f0dfc9;max-width:610px;margin:0 0 18px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
-.btn{min-height:46px;padding:10px 16px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:750;border:1px solid transparent;cursor:pointer;font:inherit;font-weight:750}
-.btn.gold{background:var(--gold);color:#2b1d16}
-.btn.ghost{background:#ffffff0b;color:var(--cream);border-color:#fff3}
-.nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0 15px;scrollbar-width:thin;scrollbar-color:#8c674d transparent}
-.nav button{font:inherit;font-size:14px;font-weight:700;color:#f0dfcf;background:#ffffff08;border:1px solid var(--line);border-radius:99px;padding:9px 14px;min-height:44px;white-space:nowrap;cursor:pointer}
-.nav button.active{background:var(--gold);border-color:var(--gold);color:#2c1e17}
-.page{display:none;animation:fade .28s ease}
-.page.active{display:block}
-.head{margin:4px 0 14px}
-.head h2{font-size:24px;margin:0}
-.head p{color:var(--muted);margin:3px 0 0;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.card{background:linear-gradient(150deg,#ffffff09,#ffffff04);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
-.card h3{margin:0 0 7px;font-size:18px}
-.card p{color:#dbc9b6;font-size:14px;margin:0 0 13px}
-.ico{width:42px;height:42px;border-radius:13px;background:#d8b7791c;color:var(--gold);display:grid;place-items:center;font-size:21px;margin-bottom:11px}
-.verse{font:22px/1.5 Georgia,serif;color:#ffe9b7;margin:10px 0}
-.ref{color:var(--gold);font-size:13px;font-weight:750}
-.links{display:grid;gap:9px}
-.link{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:54px;padding:10px 13px;border-radius:14px;border:1px solid var(--line);background:#ffffff08}
-.link:hover{background:#ffffff12}
-.link .li{font-size:20px;width:26px;text-align:center;color:var(--gold)}
-.link small{display:block;color:var(--muted);font-size:12px}
-.notice{border:1px solid #d8b7794d;border-radius:14px;background:#d8b77912;padding:14px;color:#f0dfc9;font-size:14px;line-height:1.5}
-.list{display:grid;gap:9px}
-.item{padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:#ffffff07}
-.item b{display:block}
-.item small{color:var(--muted)}
-.install-steps{display:grid;gap:10px;counter-reset:s}
-.install-step{display:flex;align-items:flex-start;gap:12px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#ffffff07}
-.n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:0 0 30px;background:var(--gold);color:#2a1c15;font-weight:800}
-.footer{text-align:center;padding:26px 0 36px;color:#baa792;font-size:12px}
-label{display:block;margin:10px 0 5px;color:var(--muted);font-weight:700}
-input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#261a15;color:var(--cream);font:inherit;margin-bottom:8px}
-[hidden]{display:none!important}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:650px){.wrap{width:min(100% - 22px,1080px)}.hero{padding-top:18px}.hero-card{padding:21px 18px;border-radius:20px}.hero h1{font-size:37px}.grid{grid-template-columns:1fr}.header{padding:14px 0}.brand small{font-size:10px}.head h2{font-size:22px}}
+:root {
+  --bg: #261a15;
+  --card: #35251e;
+  --gold: #d8b779;
+  --cream: #fff4df;
+  --muted: #d0bca8;
+  --line: #765c4a66;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 75% -10%, #6b43282e, transparent 42%), var(--bg);
+  color: var(--cream);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: inherit; }
+.wrap { width: min(100% - 28px, 1080px); margin: auto; }
+.header { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 12px; }
+.mark {
+  width: 48px; height: 48px; display: grid; place-items: center;
+  border-radius: 15px; border: 1px solid var(--gold); color: var(--gold);
+  background: linear-gradient(145deg, #70462f, #3b281f); font-size: 25px;
+}
+.brand b { font-size: 18px; letter-spacing: .13em; }
+.brand small { display: block; font-size: 11px; color: var(--muted); }
+.hero { padding: 24px 0 16px; }
+.hero-card {
+  border: 1px solid #d8b77945; border-radius: 22px; padding: 24px;
+  background: radial-gradient(ellipse at 94% 5%, #d8b77926, transparent 35%),
+              linear-gradient(135deg, #543826, #302019 76%);
+  animation: rise .65s ease both;
+}
+.eyebrow { color: var(--gold); font-weight: 750; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(30px, 7vw, 52px); line-height: 1.08; letter-spacing: -.04em; margin: 10px 0; }
+.hero p { color: #f0dfc9; max-width: 650px; }
+.actions { display: flex; gap: 9px; flex-wrap: wrap; }
+.btn {
+  min-height: 44px; padding: 10px 15px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  text-decoration: none; font: inherit; font-weight: 750;
+  border: 1px solid transparent; cursor: pointer;
+}
+.btn.gold { background: var(--gold); color: #2b1d16; }
+.btn.ghost { background: #ffffff0b; color: var(--cream); border-color: #fff3; }
+.nav { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 15px; }
+.nav button {
+  font: inherit; font-size: 14px; font-weight: 700; color: #f0dfcf;
+  background: #ffffff08; border: 1px solid var(--line);
+  border-radius: 99px; padding: 9px 14px; min-height: 44px;
+  white-space: nowrap; cursor: pointer;
+}
+.nav button.active { background: var(--gold); border-color: var(--gold); color: #2c1e17; }
+.page { display: none; animation: fade .25s ease; }
+.page.active { display: block; }
+.head { margin: 4px 0 14px; }
+.head h2 { font-size: 24px; margin: 0; }
+.head p { color: var(--muted); margin: 3px 0 0; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.card {
+  background: linear-gradient(150deg, #ffffff09, #ffffff04);
+  border: 1px solid var(--line); border-radius: 17px; padding: 18px; min-width: 0;
+}
+.card h3 { margin: 0 0 7px; font-size: 18px; }
+.card p { color: #dbc9b6; font-size: 14px; margin: 0 0 13px; }
+.ico {
+  width: 42px; height: 42px; border-radius: 13px;
+  background: #d8b7791c; color: var(--gold);
+  display: grid; place-items: center; font-size: 21px; margin-bottom: 10px;
+}
+.verse { font: 22px/1.5 Georgia, serif; color: #ffe9b7; margin: 10px 0; }
+.ref { color: var(--gold); font-size: 13px; font-weight: 750; }
+.links, .list { display: grid; gap: 9px; }
+.link, .item {
+  display: flex; align-items: center; gap: 12px; text-decoration: none;
+  min-height: 54px; padding: 10px 13px; border-radius: 13px;
+  border: 1px solid var(--line); background: #ffffff08;
+}
+.link small, .item small { display: block; color: var(--muted); font-size: 12px; }
+.link .li { font-size: 20px; width: 26px; text-align: center; color: var(--gold); }
+.item { display: block; }
+.item b { display: block; }
+.notice {
+  border: 1px solid #d8b7794d; border-radius: 13px;
+  background: #d8b77912; padding: 13px; color: #f0dfc9; font-size: 14px; line-height: 1.5;
+}
+.field { margin: 10px 0; }
+.field label { display: block; margin: 0 0 5px; color: var(--muted); font-size: 14px; font-weight: 700; }
+.field input, .field select {
+  width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: #261a15; color: var(--cream); font: inherit;
+}
+.field input::placeholder { color: #a99480; }
+.error { color: #ffc6b8; min-height: 1.4em; font-size: 14px; }
+.install-steps { display: grid; gap: 10px; }
+.step { display: flex; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 13px; background: #ffffff07; }
+.num { width: 29px; height: 29px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 29px; background: var(--gold); color: #2a1c15; font-weight: 800; }
+.footer { text-align: center; padding: 26px 0 40px; color: #baa792; font-size: 12px; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 650px) {
+  .wrap { width: min(100% - 22px, 1080px); }
+  .hero { padding-top: 17px; }
+  .hero-card { padding: 20px 17px; }
+  .hero h1 { font-size: 36px; }
+  .grid { grid-template-columns: 1fr; }
+  .brand small { font-size: 10px; }
+  .head h2 { font-size: 22px; }
+}
 </style>
 </head>
 <body>
 <header class="header">
   <div class="wrap brand">
-    <div class="mark" aria-hidden="true">
-      <svg viewBox="0 0 40 40" fill="none">
-        <path d="M20 4v28M10 14h20" stroke="#d8b779" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M5 28c5-3 9-2 15 2 6-4 10-5 15-2v7c-5-2-9-1-15 3-6-4-10-5-15-3v-7Z" fill="#fff4df"/>
-        <path d="M20 30v8" stroke="#d8b779" stroke-width="1.5"/>
-      </svg>
-    </div>
+    <div class="mark" aria-hidden="true">✝</div>
     <div><b>IPADAM</b><small>Igreja Pentecostal Nova Aliança com Deus da Amazônia</small></div>
   </div>
 </header>
+
 <main class="wrap">
-<section class="hero">
-  <div class="hero-card">
-    <div class="eyebrow">Fé • louvor • comunhão</div>
-    <h1>Bem-vindo à família IPADAM</h1>
-    <p>Palavra, oração, missão e família. Acesse os louvores, a Bíblia online e as áreas da igreja em um só lugar.</p>
-    <div class="actions">
-      <button class="btn gold" data-goto="biblia">📖 Bíblia online</button>
-      <button class="btn ghost" data-goto="louvores">♫ Louvores</button>
+  <section class="hero">
+    <div class="hero-card">
+      <div class="eyebrow">Fé • louvor • comunhão</div>
+      <h1>Bem-vindo à família IPADAM</h1>
+      <p>Palavra, oração, missão e família. Acesse os louvores, a Bíblia online e as áreas da igreja em um só lugar.</p>
+      <div class="actions">
+        <button class="btn gold" data-goto="biblia">📖 Bíblia online</button>
+        <button class="btn ghost" data-goto="louvores">♫ Louvores</button>
+      </div>
     </div>
-  </div>
-</section>
-<nav class="nav" aria-label="Seções do aplicativo">
-  <button class="active" data-page="inicio">🏠 Início</button>
-  <button data-page="secretaria">🗂 Secretaria</button>
-  <button data-page="membros">👥 Membros</button>
-  <button data-page="dizimos">🤲 Dízimos e ofertas</button>
-  <button data-page="fotos">📷 Fotos</button>
-  <button data-page="videos">🎬 Vídeos</button>
-  <button data-page="aniversarios">🎂 Aniversários</button>
-  <button data-page="ao-vivo">🔴 Ao vivo</button>
-  <button data-page="agenda">📅 Agenda</button>
-  <button data-page="louvores">♫ Louvores</button>
-  <button data-page="biblia">📖 Bíblia online</button>
-  <button data-page="instalar">⬇ Instalar app</button>
-  <button data-page="admin">⚙ Administração</button>
-</nav>
+  </section>
 
-<section class="page active" id="inicio">
-  <div class="head"><h2>Portal da igreja</h2><p>Fique perto da comunidade e da Palavra.</p></div>
-  <div class="grid">
-    <article class="card"><div class="ico">📖</div><h3>Uma palavra para hoje</h3><div class="verse">“Lâmpada para os meus pés é a tua palavra e luz para o meu caminho.”</div><div class="ref">Salmos 119:105</div><p style="margin-top:12px"><button class="btn gold" data-goto="biblia">Abrir Bíblia online</button></p></article>
-    <article class="card"><div class="ico">♫</div><h3>Louvores e adoração</h3><p>Encontre músicas e playlists gospel em plataformas de áudio e vídeo.</p><button class="btn ghost" data-goto="louvores">Acessar louvores</button></article>
-    <article class="card"><div class="ico">📍</div><h3>Congregação em Urucará</h3><p>Rua Rosa Falabella, São Pedro, próximo à Secretaria de Educação — Urucará, Amazonas.</p><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Rua+Rosa+Falabella+S%C3%A3o+Pedro+Urucar%C3%A1+Amazonas" target="_blank" rel="noopener">Ver localização</a></article>
-    <article class="card"><div class="ico">✝</div><h3>Uma igreja, uma família</h3><p>“Ide por todo o mundo e pregai o evangelho.” — Marcos 16:15</p><button class="btn ghost" data-goto="agenda">Ver agenda da igreja</button></article>
-  </div>
-</section>
+  <nav class="nav" aria-label="Seções do aplicativo">
+    <button class="active" data-page="inicio">🏠 Início</button>
+    <button data-page="secretaria">🗂 Secretaria</button>
+    <button data-page="membros">👥 Membros</button>
+    <button data-page="dizimos">🤲 Dízimos e ofertas</button>
+    <button data-page="fotos">📷 Fotos</button>
+    <button data-page="videos">🎬 Vídeos</button>
+    <button data-page="aniversarios">🎂 Aniversários</button>
+    <button data-page="ao-vivo">🔴 Ao vivo</button>
+    <button data-page="agenda">📅 Agenda</button>
+    <button data-page="louvores">♫ Louvores</button>
+    <button data-page="biblia">📖 Bíblia online</button>
+    <button data-page="instalar">⬇ Instalar app</button>
+    <button data-page="admin">⚙ Administração</button>
+  </nav>
 
-<section class="page" id="secretaria">
-  <div class="head"><h2>Secretaria</h2><p>Comunicados e atendimento da igreja.</p></div>
-  <div class="grid">
-    <article class="card"><div class="ico">📢</div><h3>Avisos da secretaria</h3><p>Aqui serão apresentados os comunicados oficiais da liderança.</p><div class="notice">Nenhum comunicado publicado nesta versão. Confirme avisos com a secretaria da igreja.</div></article>
-    <article class="card"><div class="ico">🗂</div><h3>Atendimento</h3><p>Documentos, declarações e solicitações devem ser validados diretamente pela secretaria da IPADAM.</p></article>
-  </div>
-</section>
+  <section class="page active" id="inicio">
+    <div class="head"><h2>Portal da igreja</h2><p>Fique perto da comunidade e da Palavra.</p></div>
+    <div class="grid">
+      <article class="card"><div class="ico">📖</div><h3>Uma palavra para hoje</h3><div class="verse">“Lâmpada para os meus pés é a tua palavra e luz para o meu caminho.”</div><div class="ref">Salmos 119:105</div><p style="margin-top:12px"><button class="btn gold" data-goto="biblia">Abrir Bíblia online</button></p></article>
+      <article class="card"><div class="ico">♫</div><h3>Louvores e adoração</h3><p>Encontre músicas e playlists gospel.</p><button class="btn ghost" data-goto="louvores">Acessar louvores</button></article>
+      <article class="card"><div class="ico">📍</div><h3>Congregação em Urucará</h3><p>Rua Rosa Falabella, São Pedro, próximo à Secretaria de Educação — Urucará, Amazonas.</p><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Rua+Rosa+Falabella+Sao+Pedro+Urucara+Amazonas" target="_blank" rel="noopener">Ver localização</a></article>
+      <article class="card"><div class="ico">✝</div><h3>Uma igreja, uma família</h3><p>“Ide por todo o mundo e pregai o evangelho.” — Marcos 16:15</p><button class="btn ghost" data-goto="agenda">Ver agenda</button></article>
+    </div>
+  </section>
 
-<section class="page" id="membros">
-  <div class="head"><h2>Membros</h2><p>Área destinada ao cadastro e acompanhamento da comunidade.</p></div>
-  <div class="notice"><b>Cadastro ainda não conectado.</b> Esta versão mantém a aba, mas não envia nem armazena dados de membros. Para proteger nomes, telefones e endereços, é necessário configurar um sistema privado e seguro antes de ativar cadastros.</div>
-</section>
+  <section class="page" id="secretaria">
+    <div class="head"><h2>Secretaria</h2><p>Comunicados e atendimento da igreja.</p></div>
+    <div class="grid">
+      <article class="card"><div class="ico">📢</div><h3>Avisos</h3><p>Confirme comunicados oficiais com a secretaria da IPADAM.</p></article>
+      <article class="card"><div class="ico">🗂</div><h3>Atendimento</h3><p>Documentos e declarações devem ser validados diretamente pela secretaria da igreja.</p></article>
+    </div>
+  </section>
 
-<section class="page" id="dizimos">
-  <div class="head"><h2>Dízimos e ofertas</h2><p>Contribuições e generosidade.</p></div>
-  <div class="grid">
-    <article class="card"><div class="ico">🤲</div><h3>Contribua com a obra</h3><p>Para orientações sobre dízimos e ofertas, fale com a liderança ou a tesouraria da igreja.</p></article>
-    <article class="card"><div class="ico">🔒</div><h3>Privacidade financeira</h3><div class="notice">O controle de contribuições não está ativo nesta página. Não informe valores ou dados pessoais por aqui; o sistema atual não oferece armazenamento privado seguro.</div></article>
-  </div>
-</section>
+  <section class="page" id="membros">
+    <div class="head"><h2>Membros</h2><p>Cadastro de demonstração guardado apenas neste navegador.</p></div>
+    <div class="notice"><b>Privacidade:</b> este HTML não tem login nem banco de dados. Os dados ficam somente no aparelho/navegador atual e não são compartilhados. Não use para guardar dados sensíveis de membros numa página pública.</div>
+    <article class="card" style="margin-top:12px">
+      <h3>Registrar membro</h3>
+      <form id="memberForm">
+        <div class="field"><label for="mName">Nome completo</label><input id="mName" maxlength="120" required placeholder="Nome do membro"></div>
+        <div class="field"><label for="mBirth">Data de nascimento</label><input id="mBirth" type="date" required></div>
+        <div class="field"><label for="mChurch">Congregação (opcional)</label><input id="mChurch" maxlength="100" placeholder="Ex.: Urucará"></div>
+        <button class="btn gold" type="submit">Salvar cadastro</button>
+      </form>
+      <p id="memberError" class="error" role="alert"></p>
+    </article>
+    <article class="card" style="margin-top:12px"><h3>Cadastros neste aparelho</h3><div id="memberList" class="list"></div></article>
+  </section>
 
-<section class="page" id="fotos">
-  <div class="head"><h2>Fotos</h2><p>Galeria de cultos, congressos, batismos e ações missionárias.</p></div>
-  <div class="card"><div class="ico">📷</div><h3>Galeria da IPADAM</h3><p>As fotos serão exibidas aqui quando a igreja disponibilizar uma galeria oficial.</p></div>
-</section>
+  <section class="page" id="dizimos">
+    <div class="head"><h2>Dízimos e ofertas</h2><p>Contribuições e generosidade.</p></div>
+    <div class="grid">
+      <article class="card"><div class="ico">🤲</div><h3>Pix da igreja</h3><p>A chave Pix precisa ser confirmada diretamente com a tesouraria antes de ser publicada.</p></article>
+      <article class="card"><div class="ico">🔒</div><h3>Dados bancários</h3><p>Agência e número da conta não foram informados. Confirme esses dados com a tesouraria da IPADAM.</p></article>
+    </div>
+  </section>
 
-<section class="page" id="videos">
-  <div class="head"><h2>Vídeos</h2><p>Mensagens, cultos e conteúdo da igreja.</p></div>
-  <div class="grid">
-    <article class="card"><div class="ico">🎬</div><h3>Vídeos da igreja</h3><p>Acesse vídeos públicos da IPADAM no YouTube.</p><a class="btn gold" href="https://www.youtube.com/results?search_query=IPADAM+Urucara+Amazonas" target="_blank" rel="noopener">Buscar vídeos IPADAM</a></article>
-    <article class="card"><div class="ico">📺</div><h3>Canal da igreja</h3><p>Quando houver link oficial do canal, ele pode ser colocado nesta área.</p></article>
-  </div>
-</section>
+  <section class="page" id="fotos">
+    <div class="head"><h2>Fotos</h2><p>Galeria de cultos, congressos, batismos e ações missionárias.</p></div>
+    <div class="card"><div class="ico">📷</div><h3>Galeria da IPADAM</h3><p>Adicione aqui imagens públicas da igreja quando a galeria oficial estiver disponível.</p></div>
+  </section>
 
-<section class="page" id="aniversarios">
-  <div class="head"><h2>Aniversários</h2><p>Comemoremos juntos a vida dos membros da comunidade.</p></div>
-  <div class="card"><div class="ico">🎂</div><h3>Aniversariantes</h3><p>A lista ainda não foi conectada ao cadastro de membros. Para preservar a privacidade, datas e nomes não são recolhidos por esta página.</p></div>
-</section>
+  <section class="page" id="videos">
+    <div class="head"><h2>Vídeos</h2><p>Mensagens, cultos e conteúdo da igreja.</p></div>
+    <div class="grid">
+      <article class="card"><div class="ico">🎬</div><h3>Vídeos da igreja</h3><p>Busque vídeos públicos da IPADAM no YouTube.</p><a class="btn gold" href="https://www.youtube.com/results?search_query=IPADAM+Urucara+Amazonas" target="_blank" rel="noopener">Buscar vídeos IPADAM</a></article>
+      <article class="card"><div class="ico">📺</div><h3>Canal da igreja</h3><p>O link oficial pode ser adicionado quando a liderança compartilhar o endereço.</p></article>
+    </div>
+  </section>
 
-<section class="page" id="ao-vivo">
-  <div class="head"><h2>IPADAM ao vivo</h2><p>Transmissões e celebrações.</p></div>
-  <div class="grid">
-    <article class="card"><div class="ico">🔴</div><h3>Transmissão dos cultos</h3><p>Quando a igreja estiver transmitindo, procure a transmissão pública oficial.</p><a class="btn gold" href="https://www.youtube.com/results?search_query=IPADAM+Urucara+ao+vivo" target="_blank" rel="noopener">Procurar transmissão</a></article>
-    <article class="card"><div class="ico">ℹ️</div><h3>Transmissão oficial</h3><p>O link direto da próxima transmissão pode ser adicionado quando a liderança compartilhar o endereço do canal.</p></article>
-  </div>
-</section>
+  <section class="page" id="aniversarios">
+    <div class="head"><h2>Aniversários</h2><p>Datas cadastradas neste navegador.</p></div>
+    <div class="notice">Esta lista só mostra dados cadastrados neste aparelho. Ela não é uma lista central da igreja.</div>
+    <article class="card" style="margin-top:12px"><div class="ico">🎂</div><h3>Aniversariantes</h3><div id="birthdayList" class="list"></div></article>
+  </section>
 
-<section class="page" id="agenda">
-  <div class="head"><h2>Agenda</h2><p>Cultos e eventos da igreja.</p></div>
-  <div class="list"><div class="item"><b>Programação semanal</b><small>Os horários e eventos precisam ser confirmados com a liderança da IPADAM.</small></div><div class="item"><b>Próximos eventos</b><small>Nenhum evento publicado nesta versão.</small></div></div>
-</section>
+  <section class="page" id="ao-vivo">
+    <div class="head"><h2>IPADAM ao vivo</h2><p>Transmissões e celebrações.</p></div>
+    <div class="grid">
+      <article class="card"><div class="ico">🔴</div><h3>Transmissão dos cultos</h3><p>Procure transmissões públicas da igreja.</p><a class="btn gold" href="https://www.youtube.com/results?search_query=IPADAM+Urucara+ao+vivo" target="_blank" rel="noopener">Procurar transmissão</a></article>
+      <article class="card"><div class="ico">ℹ️</div><h3>Transmissão oficial</h3><p>O link direto pode ser adicionado quando a igreja o compartilhar.</p></article>
+    </div>
+  </section>
 
-<section class="page" id="louvores">
-  <div class="head"><h2>Louvores</h2><p>Escolha um serviço para ouvir músicas e playlists gospel.</p></div>
-  <article class="card" style="margin-bottom:13px">
-    <div class="ico">➕</div><h3>Adicionar louvor</h3>
-    <p>Cadastre o título e o link público da música. Os louvores cadastrados aparecerão para todos que acessarem o app.</p>
-    <form id="songForm" hidden>
-      <label for="songTitle">Título do louvor</label>
-      <input id="songTitle" name="songTitle" maxlength="140" required placeholder="Ex.: Grandioso És Tu">
-      <label for="songUrl">Link público (HTTPS)</label>
-      <input id="songUrl" name="songUrl" type="url" required placeholder="https://...">
-      <label for="songSource">Plataforma</label>
-      <select id="songSource" name="songSource"><option value="youtube">YouTube</option><option value="spotify">Spotify</option><option value="outro">Outro</option></select>
-      <button class="btn gold" id="songSave" type="submit">Salvar louvor</button>
-    </form>
-    <p id="songAccess" class="notice">A lista de louvores cadastrados aparece abaixo.</p>
-    <p id="songError" role="alert" aria-live="polite"></p>
-  </article>
-  <article class="card" style="margin-bottom:13px"><div class="ico">🎶</div><h3>Louvores cadastrados</h3><div id="songList" class="links"><p>Carregando louvores cadastrados…</p></div></article>
-  <div class="grid">
-    <article class="card"><div class="ico">♫</div><h3>Plataformas de louvor</h3><div class="links">
-      <a class="link" href="https://www.youtube.com/results?search_query=louvores+gospel" target="_blank" rel="noopener"><span class="li">▶</span><span><b>YouTube — louvores gospel</b><small>Vídeos e apresentações</small></span></a>
-      <a class="link" href="https://open.spotify.com/search/louvores%20gospel" target="_blank" rel="noopener"><span class="li">♫</span><span><b>Spotify — louvores gospel</b><small>Músicas e playlists</small></span></a>
-      <a class="link" href="https://www.youtube.com/results?search_query=IPADAM+Urucara+louvor" target="_blank" rel="noopener"><span class="li">⛪</span><span><b>Buscar louvores da IPADAM</b><small>Conteúdo público disponível</small></span></a>
-    </div></article>
-    <article class="card"><div class="ico">🎧</div><h3>Louvores oficiais</h3><p>Links oficiais da igreja podem ser adicionados quando forem compartilhados pela liderança. A reprodução ocorre na plataforma de origem.</p></article>
-  </div>
-</section>
+  <section class="page" id="agenda">
+    <div class="head"><h2>Agenda</h2><p>Cultos e eventos da igreja.</p></div>
+    <div class="list"><div class="item"><b>Programação semanal</b><small>Confirme os horários com a liderança da IPADAM.</small></div><div class="item"><b>Próximos eventos</b><small>Nenhum evento foi publicado nesta versão.</small></div></div>
+  </section>
 
-<section class="page" id="biblia">
-  <div class="head"><h2>Bíblia online</h2><p>Leia a Palavra em português no serviço Bible.com.</p></div>
-  <div class="grid">
-    <article class="card"><div class="ico">📖</div><h3>Abrir Bíblia online</h3><p>A Bíblia abre no site externo, que oferece versões, busca e leitura por livro.</p><a class="btn gold" href="https://www.bible.com/pt/bible" target="_blank" rel="noopener">Ler no Bible.com</a></article>
-    <article class="card"><div class="ico">🌅</div><h3>Meditação</h3><div class="verse">“O Senhor é o meu pastor; nada me faltará.”</div><div class="ref">Salmos 23:1</div></article>
-  </div>
-</section>
+  <section class="page" id="louvores">
+    <div class="head"><h2>Louvores</h2><p>Cadastre links de músicas neste aparelho ou abra as plataformas.</p></div>
+    <div class="notice">Os louvores cadastrados ficam somente neste navegador. Para compartilhar a lista entre todos, é necessário conectar um banco de dados.</div>
+    <article class="card" style="margin-top:12px">
+      <div class="ico">➕</div><h3>Adicionar louvor</h3>
+      <form id="songForm">
+        <div class="field"><label for="songTitle">Título do louvor</label><input id="songTitle" maxlength="140" required placeholder="Ex.: Grandioso És Tu"></div>
+        <div class="field"><label for="songUrl">Link seguro da música</label><input id="songUrl" type="url" required placeholder="https://..."></div>
+        <div class="field"><label for="songSource">Plataforma</label><select id="songSource"><option value="youtube">YouTube</option><option value="spotify">Spotify</option><option value="outro">Outro</option></select></div>
+        <button class="btn gold" type="submit">Salvar louvor</button>
+      </form>
+      <p id="songError" class="error" role="alert"></p>
+    </article>
+    <article class="card" style="margin-top:12px"><h3>Louvores cadastrados neste aparelho</h3><div id="songList" class="links"></div></article>
+    <div class="grid" style="margin-top:13px">
+      <article class="card"><h3>Plataformas de louvor</h3><div class="links">
+        <a class="link" href="https://www.youtube.com/results?search_query=louvores+gospel" target="_blank" rel="noopener"><span class="li">▶</span><span><b>YouTube — louvores gospel</b><small>Vídeos e apresentações</small></span></a>
+        <a class="link" href="https://open.spotify.com/search/louvores%20gospel" target="_blank" rel="noopener"><span class="li">♫</span><span><b>Spotify — louvores gospel</b><small>Músicas e playlists</small></span></a>
+        <a class="link" href="https://www.youtube.com/results?search_query=IPADAM+Urucara+louvor" target="_blank" rel="noopener"><span class="li">⛪</span><span><b>Buscar louvores da IPADAM</b><small>Conteúdo público disponível</small></span></a>
+      </div></article>
+      <article class="card"><h3>Louvores oficiais</h3><p>Use links públicos compartilhados pela liderança. A reprodução acontece na plataforma de origem.</p></article>
+    </div>
+  </section>
 
-<section class="page" id="instalar">
-  <div class="head"><h2>Instalar app</h2><p>Adicione o IPADAM à tela inicial para abrir como aplicativo.</p></div>
-  <div class="grid">
-    <article class="card"><div class="ico">📱</div><h3>Android</h3><div class="install-steps"><div class="install-step"><span class="n">1</span><span>Abra este app no Chrome.</span></div><div class="install-step"><span class="n">2</span><span>Toque no menu ⋮ do navegador.</span></div><div class="install-step"><span class="n">3</span><span>Escolha “Instalar app” ou “Adicionar à tela inicial”.</span></div></div></article>
-    <article class="card"><div class="ico">🍎</div><h3>iPhone ou iPad</h3><div class="install-steps"><div class="install-step"><span class="n">1</span><span>Abra este app no Safari.</span></div><div class="install-step"><span class="n">2</span><span>Toque em Compartilhar.</span></div><div class="install-step"><span class="n">3</span><span>Escolha “Adicionar à Tela de Início”.</span></div></div></article>
-  </div>
-</section>
+  <section class="page" id="biblia">
+    <div class="head"><h2>Bíblia online</h2><p>Leia a Palavra em português.</p></div>
+    <div class="grid">
+      <article class="card"><div class="ico">📖</div><h3>Abrir Bíblia online</h3><p>A leitura, busca e versões são fornecidas pelo serviço externo.</p><a class="btn gold" href="https://www.bible.com/pt/bible" target="_blank" rel="noopener">Ler no Bible.com</a></article>
+      <article class="card"><div class="ico">🌅</div><h3>Meditação</h3><div class="verse">“O Senhor é o meu pastor; nada me faltará.”</div><div class="ref">Salmos 23:1</div></article>
+    </div>
+  </section>
 
-<section class="page" id="admin">
-  <div class="head"><h2>Administração</h2><p>Informações sobre atualização e gestão do app.</p></div>
-  <div class="grid">
-    <article class="card"><div class="ico">⚙</div><h3>Áreas da igreja</h3><p>Secretaria, membros, dízimos, fotos, vídeos, aniversários, transmissão e agenda continuam disponíveis no menu.</p></article>
-    <article class="card"><div class="ico">🔐</div><h3>Proteção de dados</h3><div class="notice">A página pública não possui login administrativo real nem banco de dados privado. Não use esta versão para guardar fichas, endereços, contribuições ou outras informações pessoais.</div></article>
-  </div>
-</section>
+  <section class="page" id="instalar">
+    <div class="head"><h2>Instalar app</h2><p>Adicione o IPADAM à tela inicial do aparelho.</p></div>
+    <div class="grid">
+      <article class="card"><div class="ico">📱</div><h3>Android</h3><div class="install-steps"><div class="step"><span class="num">1</span><span>Abra a página no Chrome.</span></div><div class="step"><span class="num">2</span><span>Toque no menu ⋮.</span></div><div class="step"><span class="num">3</span><span>Escolha “Adicionar à tela inicial” ou “Instalar app”.</span></div></div></article>
+      <article class="card"><div class="ico">🍎</div><h3>iPhone ou iPad</h3><div class="install-steps"><div class="step"><span class="num">1</span><span>Abra a página no Safari.</span></div><div class="step"><span class="num">2</span><span>Toque em Compartilhar.</span></div><div class="step"><span class="num">3</span><span>Escolha “Adicionar à Tela de Início”.</span></div></div></article>
+    </div>
+  </section>
 
-<footer class="footer">IPADAM • Igreja Pentecostal Nova Aliança com Deus da Amazônia<br>Louvores e Bíblia abrem serviços externos. Versão web instalável.</footer>
+  <section class="page" id="admin">
+    <div class="head"><h2>Administração</h2><p>Informações e limitações desta versão.</p></div>
+    <div class="notice">Este arquivo HTML não implementa login nem banco de dados compartilhado. Os cadastros ficam no navegador atual. Não guarde aqui dados privados, financeiros ou sensíveis de membros.</div>
+  </section>
+
+  <footer class="footer">IPADAM • Igreja Pentecostal Nova Aliança com Deus da Amazônia<br>Louvores e Bíblia abrem serviços externos. Versão HTML estática.</footer>
 </main>
+
 <script>
-const pages=[...document.querySelectorAll('.page')],tabs=[...document.querySelectorAll('.nav button')];
-function openPage(id){
-  pages.forEach(p=>p.classList.toggle('active',p.id===id));
-  tabs.forEach(t=>t.classList.toggle('active',t.dataset.page===id));
-  window.scrollTo({top:0,behavior:'smooth'});
+'use strict';
+
+const pages = [...document.querySelectorAll('.page')];
+const tabs = [...document.querySelectorAll('.nav button')];
+
+function openPage(id) {
+  pages.forEach(page => page.classList.toggle('active', page.id === id));
+  tabs.forEach(tab => tab.classList.toggle('active', tab.dataset.page === id));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-tabs.forEach(t=>t.addEventListener('click',()=>openPage(t.dataset.page)));
-document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.goto)));
 
-(function(){
-  const KEY='ipadam_louvores_v1';
-  const form=document.getElementById('songForm');
-  const list=document.getElementById('songList');
-  const error=document.getElementById('songError');
-  const access=document.getElementById('songAccess');
-  const titleInput=document.getElementById('songTitle');
-  const urlInput=document.getElementById('songUrl');
-  const sourceInput=document.getElementById('songSource');
+tabs.forEach(tab => tab.addEventListener('click', () => openPage(tab.dataset.page)));
+document.querySelectorAll('[data-goto]').forEach(button =>
+  button.addEventListener('click', () => openPage(button.dataset.goto))
+);
 
-  function readSongs(){
-    try{return JSON.parse(localStorage.getItem(KEY)||'[]')}
-    catch(e){return []}
+const SONGS_KEY = 'ipadam_songs_v1';
+const MEMBERS_KEY = 'ipadam_members_v1';
+
+function readStore(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || '[]');
+    return Array.isArray(value) ? value : [];
+  } catch (error) {
+    return [];
   }
+}
 
-  function drawSongs(){
-    const songs=readSongs();
-    list.replaceChildren();
-    form.hidden=false;
-    access.textContent='Cadastre um título e link. Os louvores ficam salvos somente neste navegador e aparelho.';
+function writeStore(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
 
-    songs.slice().reverse().forEach(function(song,index){
-      if(typeof song.url!=='string'||!song.url.startsWith('https://'))return;
-      const row=document.createElement('div');
-      row.className='link';
+function safeUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' ? url.href : null;
+  } catch (error) {
+    return null;
+  }
+}
 
-      const icon=document.createElement('span');
-      icon.className='li';
-      icon.textContent=song.source==='spotify'?'♫':'▶';
+function showSongs() {
+  const list = document.querySelector('#songList');
+  list.replaceChildren();
+  const songs = readStore(SONGS_KEY);
 
-      const text=document.createElement('span');
-      const title=document.createElement('b');
-      const source=document.createElement('small');
-      title.textContent=song.title||'Louvor';
-      source.textContent=({youtube:'YouTube',spotify:'Spotify',outro:'Outro'})[song.source]||'Abrir música';
-      text.append(title,source);
+  songs.slice().reverse().forEach((song, reverseIndex) => {
+    const url = safeUrl(song.url);
+    if (!url) return;
 
-      const open=document.createElement('a');
-      open.href=song.url;
-      open.target='_blank';
-      open.rel='noopener';
-      open.textContent='Abrir';
-      open.className='btn gold';
-      open.style.marginLeft='auto';
+    const row = document.createElement('div');
+    row.className = 'link';
 
-      const del=document.createElement('button');
-      del.type='button';
-      del.className='btn ghost';
-      del.textContent='Excluir';
-      del.style.marginLeft='6px';
-      del.addEventListener('click',function(){
-        const current=readSongs();
-        current.splice(current.length-1-index,1);
-        localStorage.setItem(KEY,JSON.stringify(current));
-        drawSongs();
-      });
+    const icon = document.createElement('span');
+    icon.className = 'li';
+    icon.textContent = song.source === 'spotify' ? '♫' : '▶';
 
-      row.append(icon,text,open,del);
-      list.appendChild(row);
+    const info = document.createElement('span');
+    const title = document.createElement('b');
+    const source = document.createElement('small');
+    title.textContent = song.title || 'Louvor';
+    source.textContent = ({ youtube: 'YouTube', spotify: 'Spotify', outro: 'Outro' })[song.source] || 'Música';
+    info.append(title, source);
+
+    const open = document.createElement('a');
+    open.className = 'btn gold';
+    open.href = url;
+    open.target = '_blank';
+    open.rel = 'noopener';
+    open.textContent = 'Abrir';
+
+    const remove = document.createElement('button');
+    remove.className = 'btn ghost';
+    remove.type = 'button';
+    remove.textContent = 'Excluir';
+    remove.addEventListener('click', () => {
+      const current = readStore(SONGS_KEY);
+      current.splice(current.length - 1 - reverseIndex, 1);
+      writeStore(SONGS_KEY, current);
+      showSongs();
     });
 
-    if(!list.children.length){
-      const msg=document.createElement('p');
-      msg.textContent='Nenhum louvor cadastrado ainda.';
-      list.appendChild(msg);
-    }
-  }
-
-  form.addEventListener('submit',function(event){
-    event.preventDefault();
-    error.textContent='';
-    let url;
-    try{url=new URL(urlInput.value.trim())}
-    catch(e){error.textContent='Confira o link informado.';return}
-
-    if(url.protocol!=='https:'){
-      error.textContent='Use um link seguro que comece com https://';
-      return;
-    }
-
-    const songs=readSongs();
-    songs.push({
-      title:titleInput.value.trim(),
-      url:url.href,
-      source:sourceInput.value
-    });
-
-    try{
-      localStorage.setItem(KEY,JSON.stringify(songs));
-      form.reset();
-      drawSongs();
-    }catch(e){
-      error.textContent='Não foi possível salvar neste navegador.';
-    }
+    row.append(icon, info, open, remove);
+    list.appendChild(row);
   });
 
-  drawSongs();
-})();
+  if (!list.children.length) {
+    const message = document.createElement('p');
+    message.textContent = 'Nenhum louvor cadastrado neste aparelho.';
+    list.appendChild(message);
+  }
+}
+
+document.querySelector('#songForm').addEventListener('submit', event => {
+  event.preventDefault();
+  document.querySelector('#songError').textContent = '';
+
+  const url = safeUrl(document.querySelector('#songUrl').value.trim());
+  if (!url) {
+    document.querySelector('#songError').textContent = 'Informe um link válido começando com https://';
+    return;
+  }
+
+  const songs = readStore(SONGS_KEY);
+  songs.push({
+    title: document.querySelector('#songTitle').value.trim(),
+    url,
+    source: document.querySelector('#songSource').value
+  });
+
+  if (!writeStore(SONGS_KEY, songs)) {
+    document.querySelector('#songError').textContent = 'Não foi possível salvar neste navegador.';
+    return;
+  }
+
+  event.currentTarget.reset();
+  showSongs();
+});
+
+function formatDate(value) {
+  if (!value) return '';
+  const parts = value.split('-');
+  return parts.length === 3 ? `\({parts[2]}/\){parts[1]}/${parts[0]}` : value;
+}
+
+function showMembers() {
+  const list = document.querySelector('#memberList');
+  list.replaceChildren();
+  const members = readStore(MEMBERS_KEY);
+
+  members.slice().reverse().forEach((member, reverseIndex) => {
+    const row = document.createElement('div');
+    row.className = 'item';
+
+    const name = document.createElement('b');
+    name.textContent = member.name || 'Membro';
+
+    const info = document.createElement('small');
+    info.textContent = 'Nascimento: ' + formatDate(member.birth) +
+      (member.church ? ' • ' + member.church : '');
+
+    const remove = document.createElement('button');
+    remove.className = 'btn ghost';
+    remove.type = 'button';
+    remove.textContent = 'Excluir';
+    remove.style.marginTop = '8px';
+    remove.addEventListener('click', () => {
+      const current = readStore(MEMBERS_KEY);
+      current.splice(current.length - 1 - reverseIndex, 1);
+      writeStore(MEMBERS_KEY, current);
+      showMembers();
+    });
+
+    row.append(name, info, remove);
+    list.appendChild(row);
+  });
+
+  if (!list.children.length) {
+    const message = document.createElement('p');
+    message.textContent = 'Nenhum membro cadastrado neste aparelho.';
+    list.appendChild(message);
+  }
+
+  showBirthdays(members);
+}
+
+function showBirthdays(members) {
+  const list = document.querySelector('#birthdayList');
+  list.replaceChildren();
+
+  const currentMonth = new Date().getMonth() + 1;
+  const birthdays = members
+    .filter(member => member.birth)
+    .slice()
+    .sort((a, b) => {
+      const monthA = Number(a.birth.slice(5, 7));
+      const monthB = Number(b.birth.slice(5, 7));
+      const distanceA = (monthA - currentMonth + 12) % 12;
+      const distanceB = (monthB - currentMonth + 12) % 12;
+      return distanceA - distanceB || a.birth.slice(8, 10).localeCompare(b.birth.slice(8, 10));
+    });
+
+  birthdays.forEach(member => {
+    const row = document.createElement('div');
+    row.className = 'item';
+
+    const name = document.createElement('b');
+    name.textContent = '🎂 ' + (member.name || 'Membro');
+
+    const date = document.createElement('small');
+    date.textContent = formatDate(member.birth) +
+      (member.church ? ' • ' + member.church : '');
+
+    row.append(name, date);
+    list.appendChild(row);
+  });
+
+  if (!list.children.length) {
+    const message = document.createElement('p');
+    message.textContent = 'Nenhum aniversário cadastrado neste aparelho.';
+    list.appendChild(message);
+  }
+}
+
+document.querySelector('#memberForm').addEventListener('submit', event => {
+  event.preventDefault();
+  document.querySelector('#memberError').textContent = '';
+
+  const members = readStore(MEMBERS_KEY);
+  members.push({
+    name: document.querySelector('#mName').value.trim(),
+    birth: document.querySelector('#mBirth').value,
+    church: document.querySelector('#mChurch').value.trim()
+  });
+
+  if (!writeStore(MEMBERS_KEY, members)) {
+    document.querySelector('#memberError').textContent = 'Não foi possível salvar neste navegador.';
+    return;
+  }
+
+  event.currentTarget.reset();
+  showMembers();
+});
+
+showSongs();
+showMembers();
 </script>
 </body>
 </html>
